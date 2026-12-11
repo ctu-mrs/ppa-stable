@@ -20,6 +20,6 @@ sudo apt-get -o Acquire::Retries=4 -y install python3-pip
 sudo pip3 install -U rosdep
 
 sudo rosdep init || echo "$0: rosdep already initialized"
-rosdep --include-eol-distros --rosdistro=noetic update
+for i in 1 2 3 4; do rosdep --include-eol-distros --rosdistro=noetic update && break; [ $i -lt 4 ] || exit 1; echo "$0: rosdep update failed, retrying"; sleep 5; done
 
 echo "$0: ROS PPA added"
